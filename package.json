@@ -1,0 +1,21 @@
+{
+  "name": "backend-revisao",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "node"
+  ],
+  "author": "kaike",
+  "license": "(MIT)",
+  "description": "atividade de revisao",
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  }}
+  
