@@ -73,6 +73,21 @@ app.get("/casas", (req,res) => {
 }
 })
 
+app.get("/casas/:id", (req,res) => {
+
+    const id = parseInt(req.params.id);
+
+    const casa = casas.find(c => c.id === id);
+
+    if(casa){
+        res.status(200).json(casa)
+    } else{
+        res.status(404).json({
+            mensagen:"casa não encontrados"
+        })
+    }
+})
+
 app.get("/varinhas", (req,res) => {
     if (varinhas.length > 0) {
         res.status(200).json(varinhas);
@@ -81,6 +96,21 @@ app.get("/varinhas", (req,res) => {
         mensagem:"nenhuma varinha encontrada"
     })
 }
+})
+
+app.get("/varinhas/:id", (req,res) => {
+
+    const id = parseInt(req.params.id);
+
+    const varinha = varinhas.find(v => v.id === id);
+
+    if(varinha){
+        res.status(200).json(varinha)
+    } else{
+        res.status(404).json({
+            mensagen:"varinhas não encontrados"
+        })
+    }
 })
 
 app.get("/animal", (req,res) => {
@@ -93,6 +123,21 @@ app.get("/animal", (req,res) => {
 }
 })
 
+app.get("/animal/:id", (req,res) => {
+
+    const id = parseInt(req.params.id);
+
+    const animais = animal.find(v => v.id === id);
+
+    if(animais){
+        res.status(200).json(animais)
+    } else{
+        res.status(404).json({
+            mensagen:"animais não encontrados"
+        })
+    }
+})
+
 app.get("/pocoes", (req,res) => {
     if (pocoes.length > 0) {
         res.status(200).json(pocoes);
@@ -101,6 +146,21 @@ app.get("/pocoes", (req,res) => {
         mensagem:"nenhuma poção foi encontrada!"
     })
 }
+})
+
+app.get("/pocoes/:id", (req,res) => {
+
+    const id = parseInt(req.params.id);
+
+    const pocao = pocoes.find(v => v.id === id);
+
+    if(pocao){
+        res.status(200).json(pocao)
+    } else{
+        res.status(404).json({
+            mensagen:"poções  não encontradas"
+        })
+    }
 })
 
 //iniciar o servidor
