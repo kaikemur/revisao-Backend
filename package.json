@@ -17,5 +17,13 @@
   "dependencies": {
     "express": "^5.1.0",
     "nodemon": "^3.1.10"
-  }}
-  
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaikemur/revisao-Backend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kaikemur/revisao-Backend/issues"
+  },
+  "homepage": "https://github.com/kaikemur/revisao-Backend#readme"
+}

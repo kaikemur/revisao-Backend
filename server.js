@@ -1,5 +1,7 @@
 import express from "express"
-import bruxos from "./src/data/bruxos.js"
+import dados from "./src/data/dados.js"
+
+const {bruxos,casas,varinhas,animal,pocoes} = dados;
 
 const app = express();
 app.use(express.json());
@@ -7,7 +9,7 @@ app.use(express.json());
 const severPort =3000;
 
 //rota raiz para ver esta tudo ok com o sever
-app.get("", (req,res) => {
+app.get("/", (req,res) => {
     res.send("servidor funcionando...");
 
 })
@@ -49,6 +51,58 @@ app.get("/bruxos/nome/:nome", (req,res) =>{
         })
     }
 })
+
+
+app.get("/bruxos", (req,res) => {
+    if (bruxos.length > 0) {
+        res.status(200).json(bruxos);
+    }else{
+    res.status(404).json({
+        mensagem:"nenhum BRUXO encontrado"
+    })
+}
+})
+
+app.get("/casas", (req,res) => {
+    if (casas.length > 0) {
+        res.status(200).json(casas);
+    }else{
+    res.status(404).json({
+        mensagem:"nenhuma casa encontrada"
+    })
+}
+})
+
+app.get("/varinhas", (req,res) => {
+    if (varinhas.length > 0) {
+        res.status(200).json(varinhas);
+    }else{
+    res.status(404).json({
+        mensagem:"nenhuma varinha encontrada"
+    })
+}
+})
+
+app.get("/animal", (req,res) => {
+    if (animal.length > 0) {
+        res.status(200).json(animal);
+    }else{
+    res.status(404).json({
+        mensagem:"nenhum animal encontrado"
+    })
+}
+})
+
+app.get("/pocoes", (req,res) => {
+    if (pocoes.length > 0) {
+        res.status(200).json(pocoes);
+    } else {
+    res.status(404).json({
+        mensagem:"nenhuma poção foi encontrada!"
+    })
+}
+})
+
 //iniciar o servidor
 app.listen(severPort, () => {
     console.log("servidor esta rodando...");
